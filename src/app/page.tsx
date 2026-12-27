@@ -35,17 +35,17 @@ export default async function Beranda() {
     <>
       <Navbar />
       <section className="relative isolate h-[740px] overflow-clip bg-forest-950 text-white lg:h-[760px]">
-        <Image src="/foto/belajar.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[70%_40%] blur-[1.5px] brightness-110 saturate-[1.15]" />
+        <Image src="/foto/belajar.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[70%_40%] scale-[1.02] blur-[1.5px] brightness-110 saturate-[1.15]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(176deg,#0a1540_0_44%,#13286ecc_54%,#2b2a8a33_70%,#ff4b3c40)] lg:bg-[radial-gradient(420px_520px_at_77%_60%,#ff7a4d59_0,transparent_74%),linear-gradient(96deg,#0a1540_0_30%,#13286eeb_41%,#23308a80_54%,#7a1f6a1f_72%,#ff4b3c40_100%)]" />
         <div className="wadah relative h-full">
-          <h1 className="max-w-[640px] pt-28 text-[2.45rem] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[3.2rem] lg:pt-40 lg:text-[3.9rem]">Belajar bahasa Inggris jadi lebih percaya diri</h1>
+          <h1 className="max-w-[640px] lg:max-w-[520px] xl:max-w-[640px] pt-28 text-[2.45rem] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[3.2rem] lg:pt-40 lg:text-[3.2rem] xl:text-[3.9rem]">Belajar bahasa Inggris jadi lebih percaya diri</h1>
           <p className="mt-4 max-w-[30rem] leading-relaxed text-[#d6ddf5] lg:mt-6 lg:text-lg">Kelas speaking, listening, vocabulary, sampai persiapan TOEFL dan IELTS. Bisa online atau tatap muka.</p>
           <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
             <Link href="/program" className="btn-primary !px-6 !py-3.5">Lihat program</Link>
             <Link href="/tes-level" className="btn-garis !px-6">Cek levelmu</Link>
           </div>
-          <Image src="/foto/mentor.webp" alt="Mentor EnglishKu" width={684} height={1170} priority className="absolute bottom-0 right-0 h-[330px] w-auto object-cover object-top drop-shadow-[0_0_34px_#ff9a6a59] lg:bottom-auto lg:right-8 lg:top-[118px] lg:h-[760px]" />
-          <p className="absolute bottom-[104px] left-5 -rotate-3 rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-[15px] font-bold text-ink-900 shadow-2xl lg:bottom-[196px] lg:left-auto lg:right-[400px] lg:px-5 lg:text-[17px]">
+          <Image src="/foto/mentor.webp" alt="Mentor EnglishKu" width={872} height={1760} quality={90} sizes="(min-width: 1024px) 450px, 200px" priority className="absolute -bottom-12 right-0 h-[390px] w-auto max-w-none drop-shadow-[0_0_34px_#ff9a6a59] lg:bottom-auto lg:right-6 lg:top-[150px] lg:h-[720px] xl:top-[112px] xl:h-[860px]" />
+          <p className="absolute bottom-[104px] left-5 -rotate-3 rounded-2xl rounded-br-sm bg-white px-4 py-3 text-[15px] font-bold text-ink-900 shadow-2xl lg:bottom-[190px] lg:left-auto lg:right-[370px] xl:right-[440px] lg:px-5 lg:text-[17px]">
             “How was your day?”<small className="block text-[13px] font-normal text-ink-500">Kelas dimulai dari ngobrol</small>
           </p>
         </div>
