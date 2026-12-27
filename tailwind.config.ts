@@ -5,16 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        // deep maroon — dark sections (navbar-dark, footer, stats, CTA)
+        // biru tua untuk bagian gelap
         forest: {
-          50: "#FDF3F3",
-          100: "#F9E1E2",
-          500: "#7A1620",
-          600: "#63111A",
-          700: "#4C0D14",
-          800: "#35090E",
-          900: "#200608",
-          950: "#150304",
+          50: "#F1F4FC",
+          100: "#DDE3F3",
+          500: "#2A47AB",
+          600: "#1D3A94",
+          700: "#18317D",
+          800: "#13265A",
+          900: "#0F1F55",
+          950: "#0B1740",
         },
         // primary vivid red — main brand color (buttons, links, headline accent)
         brand: {
@@ -23,11 +23,11 @@ export default {
           200: "#FFC4C9",
           300: "#FF98A1",
           400: "#F9606D",
-          500: "#E31B33",
-          600: "#D4152C",
-          700: "#AD0F23",
-          800: "#870E1E",
-          900: "#5F0B16",
+          500: "#F03A46",
+          600: "#D91F2E",
+          700: "#B51625",
+          800: "#8E1220",
+          900: "#640C17",
         },
         // bright vermilion — secondary accent (CTA highlights, badges, price tags)
         sun: {
@@ -41,25 +41,16 @@ export default {
         },
         // neutral warm grays for body text / borders
         ink: {
-          900: "#1A1414",
-          700: "#433636",
-          500: "#6E6668",
-          300: "#C9C0C1",
-          100: "#F4EFEF",
+          900: "#141B33",
+          700: "#333B57",
+          500: "#5A6280",
+          300: "#A9B0C6",
+          100: "#E8ECF7",
         },
       },
       fontFamily: {
         display: ["var(--font-sora)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
-      },
-      backgroundImage: {
-        "grid-fade-light":
-          "radial-gradient(1100px 500px at 85% -10%, rgba(212,21,44,0.14), transparent)",
-        "dot-grid":
-          "radial-gradient(rgba(122,22,32,0.12) 1px, transparent 1px)",
-      },
-      backgroundSize: {
-        "dot-sm": "18px 18px",
+        body: ["var(--font-sora)", "sans-serif"],
       },
       boxShadow: {
         card: "0 1px 2px rgba(26,20,20,0.05), 0 8px 24px -8px rgba(26,20,20,0.12)",
@@ -67,41 +58,6 @@ export default {
       },
       borderRadius: {
         xl2: "1.125rem",
-      },
-      keyframes: {
-        "marquee-left": {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "marquee-right": {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0)" },
-        },
-        blob: {
-          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
-          "33%": { transform: "translate(24px, -18px) scale(1.06)" },
-          "66%": { transform: "translate(-16px, 14px) scale(0.96)" },
-        },
-        "blob-slow": {
-          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
-          "50%": { transform: "translate(-20px, 20px) scale(1.08)" },
-        },
-        "drift-bg": {
-          "0%": { backgroundPosition: "0% 0%" },
-          "100%": { backgroundPosition: "200px 200px" },
-        },
-        "pulse-soft": {
-          "0%, 100%": { opacity: "0.5" },
-          "50%": { opacity: "1" },
-        },
-      },
-      animation: {
-        "marquee-left": "marquee-left 26s linear infinite",
-        "marquee-right": "marquee-right 30s linear infinite",
-        blob: "blob 12s ease-in-out infinite",
-        "blob-slow": "blob-slow 16s ease-in-out infinite",
-        "drift-bg": "drift-bg 18s linear infinite alternate",
-        "pulse-soft": "pulse-soft 3.5s ease-in-out infinite",
       },
     },
   },

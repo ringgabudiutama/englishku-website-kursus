@@ -27,22 +27,22 @@ export default async function KelolaProdukPage({
 
   const tabs: { key: SearchParams["tab"]; label: string }[] = [
     { key: "semua", label: "Semua" },
-    { key: "publish", label: "Publish" },
-    { key: "draft", label: "Draft" },
+    { key: "publish", label: "Terbit" },
+    { key: "draft", label: "Disembunyikan" },
   ];
 
   return (
     <div>
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-bold text-forest-950">Kelola Produk</h1>
-          <p className="mt-1 text-sm text-ink-500">Total {produk.length} produk</p>
+          <h1 className="font-display text-2xl font-bold text-forest-950">Kelola kelas</h1>
+          <p className="mt-1 text-sm text-ink-500">Total {produk.length} kelas</p>
         </div>
-        <Link href="/admin/produk/tambah" className="btn-primary">+ Tambah Produk</Link>
+        <Link href="/admin/produk/tambah" className="btn-primary">Tambah kelas</Link>
       </div>
 
       <form method="GET" className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <input name="q" defaultValue={sp.q} placeholder="Cari nama produk..." className="input-field sm:max-w-xs" />
+        <input name="q" defaultValue={sp.q} placeholder="Cari nama kelas" className="input-field sm:max-w-xs" />
         <input type="hidden" name="tab" value={tab} />
         <button type="submit" className="btn-outline shrink-0">Cari</button>
       </form>
@@ -66,7 +66,7 @@ export default async function KelolaProdukPage({
           <thead className="border-b border-ink-100 bg-ink-100/60 text-left text-xs font-semibold uppercase tracking-wide text-ink-500">
             <tr>
               <th className="px-5 py-3">No</th>
-              <th className="px-5 py-3">Produk</th>
+              <th className="px-5 py-3">Kelas</th>
               <th className="px-5 py-3">Harga</th>
               <th className="px-5 py-3">Status</th>
               <th className="px-5 py-3">Aksi</th>
@@ -75,7 +75,7 @@ export default async function KelolaProdukPage({
           <tbody className="divide-y divide-ink-100">
             {produk.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-5 py-10 text-center text-ink-500">Belum ada produk yang cocok.</td>
+                <td colSpan={5} className="px-5 py-10 text-center text-ink-500">Belum ada kelas yang cocok.</td>
               </tr>
             )}
             {produk.map((p, i) => (

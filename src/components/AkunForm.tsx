@@ -52,7 +52,7 @@ export default function AkunForm({ initialData }: { initialData: AkunData }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="card p-6">
-        <h2 className="font-display text-base font-bold text-forest-950">Nama & Username (Email)</h2>
+        <h2 className="font-display text-base font-bold text-forest-950">Nama dan email</h2>
         <p className="mt-1 text-xs text-ink-500">Email di bawah ini dipakai sebagai username untuk login ke halaman admin.</p>
         <div className="mt-4 space-y-4">
           <div>
@@ -60,7 +60,7 @@ export default function AkunForm({ initialData }: { initialData: AkunData }) {
             <input required value={name} onChange={(e) => setName(e.target.value)} className="input-field" />
           </div>
           <div>
-            <label className="label-field">Email (Username)</label>
+            <label className="label-field">Email</label>
             <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="input-field" />
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function AkunForm({ initialData }: { initialData: AkunData }) {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className="input-field"
-                placeholder="Minimal 6 karakter"
+                placeholder="Minimal 8 karakter"
               />
             </div>
             <div>

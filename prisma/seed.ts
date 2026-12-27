@@ -4,14 +4,16 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  const password = await bcrypt.hash("admin123", 10);
+  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) throw new Error("Isi ADMIN_EMAIL dan ADMIN_PASSWORD di .env dulu.");
+  const password = await bcrypt.hash(ADMIN_PASSWORD, 10);
 
   const admin = await prisma.admin.upsert({
-    where: { email: "admin@englishku.com" },
+    where: { email: ADMIN_EMAIL },
     update: {},
     create: {
       name: "Admin EnglishKu",
-      email: "admin@englishku.com",
+      email: ADMIN_EMAIL,
       passwordHash: password,
     },
   });
@@ -117,7 +119,7 @@ async function main() {
   }
 
   console.log("Seed selesai:");
-  console.log("- Admin: admin@englishku.com / admin123");
+  console.log(`- Admin: ${ADMIN_EMAIL}`);
 }
 
 main()

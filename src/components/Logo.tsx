@@ -1,58 +1,16 @@
-export default function Logo({
-  size = "md",
-  onDark = false,
-  url,
-  name,
-}: {
-  size?: "sm" | "md" | "lg";
-  onDark?: boolean;
-  /** Custom logo image URL from admin settings — falls back to the default mark when empty. */
-  url?: string | null;
-  /** Custom brand name — falls back to "EnglishKu" when empty. */
-  name?: string | null;
-}) {
-  const dims = { sm: 26, md: 30, lg: 36 }[size];
-  const textSize = { sm: "text-base", md: "text-lg", lg: "text-2xl" }[size];
+/* eslint-disable @next/next/no-img-element */
+const UKURAN = { sm: "text-lg", md: "text-[1.4rem]", lg: "text-[1.7rem]" };
 
+export default function Logo({ size = "md", onDark = false, url, name }: { size?: keyof typeof UKURAN; onDark?: boolean; url?: string | null; name?: string | null }) {
+  const nama = name || "EnglishKu";
+  const [depan, belakang] = nama.endsWith("Ku") ? [nama.slice(0, -2), "Ku"] : [nama, ""];
   return (
-    <span className="inline-flex items-center gap-2">
-      {url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={url}
-          alt={name || "Logo"}
-          width={dims}
-          height={dims}
-          style={{ width: dims, height: dims }}
-          className="shrink-0 rounded-lg object-contain"
-        />
-      ) : (
-        <svg width={dims} height={dims} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="32" height="32" rx="9" fill="url(#englishku-logo-grad)" />
-          <path
-            d="M9 22V10h10M9 16h7"
-            stroke="white"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <defs>
-            <linearGradient id="englishku-logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#D4152C" />
-              <stop offset="1" stopColor="#FF5A36" />
-            </linearGradient>
-          </defs>
-        </svg>
-      )}
-      {name ? (
-        <span className={`font-display ${textSize} font-extrabold ${onDark ? "text-white" : "text-ink-900"}`}>
-          {name}
-        </span>
-      ) : (
-        <span className={`font-display ${textSize} font-extrabold ${onDark ? "text-white" : "text-ink-900"}`}>
-          English<span className="text-brand-600">Ku</span>
-        </span>
-      )}
+    <span className={`inline-flex items-center gap-2 font-extrabold tracking-[-0.04em] ${UKURAN[size]} ${onDark ? "text-white" : "text-ink-900"}`}>
+      <img src={url || "/icon.svg"} alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg object-contain" />
+      <span>
+        {depan}
+        <span className={onDark ? "text-[#ff8a90]" : "text-brand-600"}>{belakang}</span>
+      </span>
     </span>
   );
 }

@@ -1,69 +1,47 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Search } from "lucide-react";
+import Halaman from "@/components/Halaman";
 import ProdukCard from "@/components/ProdukCard";
-import { prisma } from "@/lib/prisma";
 import { KATEGORI_PRODUK, LEVEL_LABEL } from "@/lib/categories";
-import { SearchX } from "lucide-react";
-import type { Prisma } from "@prisma/client";
+import { namaKategori } from "@/lib/ikon-kategori";
+import { semuaKelas } from "@/lib/kelas";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Program kursus" };
 
-type SearchParams = { q?: string; kategori?: string; level?: string };
-
-export default async function ProgramPage({
-  searchParams,
-}: {
-  searchParams: Promise<SearchParams>;
-}) {
+export default async function ProgramPage({ searchParams }: { searchParams: Promise<{ q?: string; kategori?: string; level?: string }> }) {
   const sp = await searchParams;
-
-  const where: Prisma.ProdukWhereInput = {
-    status: "PUBLISH",
-    ...(sp.q ? { nama: { contains: sp.q, mode: "insensitive" } } : {}),
-    ...(sp.kategori ? { kategori: sp.kategori } : {}),
-    ...(sp.level ? { level: sp.level as Prisma.ProdukWhereInput["level"] } : {}),
-  };
-
-  const produk = await prisma.produk.findMany({ where, orderBy: { createdAt: "desc" } });
+  const semua = await semuaKelas();
+  const q = (sp.q ?? "").trim().toLowerCase();
+  const kelas = semua.filter((k) => (!q || `${k.nama} ${k.kategori} ${k.deskripsi}`.toLowerCase().includes(q)) && (!sp.kategori || k.kategori === sp.kategori) && (!sp.level || k.level === sp.level || k.level === "SEMUA_LEVEL"));
+  const kategori = KATEGORI_PRODUK.filter((k) => semua.some((p) => p.kategori === k));
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <Halaman judul="Program kursus" ket="Pilih kelas yang cocok, tentukan jadwal, lalu daftar langsung di sini.">
+      <form className="card grid gap-3 p-4 shadow-[0_22px_50px_#0b17401f] sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto]">
+        <label className="relative sm:col-span-2 lg:col-span-1">
+          <span className="sr-only">Cari kelas</span>
+          <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-500" />
+          <input name="q" defaultValue={sp.q} placeholder="Cari kelas, misalnya TOEFL" className="input-field !pl-10" />
+        </label>
+        <select name="kategori" aria-label="Kategori" defaultValue={sp.kategori ?? ""} className="input-field lg:w-52">
+          <option value="">Semua kategori</option>
+          {kategori.map((k) => <option key={k} value={k}>{namaKategori(k)}</option>)}
+        </select>
+        <select name="level" aria-label="Level" defaultValue={sp.level ?? ""} className="input-field lg:w-44">
+          <option value="">Semua level</option>
+          {Object.entries(LEVEL_LABEL).filter(([k]) => k !== "SEMUA_LEVEL").map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <button className="btn-primary sm:col-span-2 lg:col-span-1">Cari kelas</button>
+      </form>
 
-      <section className="bg-brand-50/60 px-4 py-10 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="font-display text-2xl font-bold text-forest-950 sm:text-3xl">Program Kursus</h1>
-          <p className="mt-1 text-sm text-ink-500">{produk.length} program ditemukan</p>
-
-          <form method="GET" className="mt-6 grid grid-cols-1 gap-2 rounded-xl2 border border-brand-100 bg-white p-3 sm:grid-cols-[1fr_auto_auto_auto]">
-            <input name="q" defaultValue={sp.q} placeholder="Cari nama program..." className="input-field sm:!border-none" />
-            <select name="kategori" defaultValue={sp.kategori} className="input-field sm:w-52">
-              <option value="">Semua Kategori</option>
-              {KATEGORI_PRODUK.map((k) => <option key={k} value={k}>{k}</option>)}
-            </select>
-            <select name="level" defaultValue={sp.level} className="input-field sm:w-40">
-              <option value="">Semua Level</option>
-              {Object.entries(LEVEL_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-            <button type="submit" className="btn-primary">Terapkan</button>
-          </form>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        {produk.length === 0 ? (
-          <div className="card flex flex-col items-center gap-3 p-14 text-center">
-            <SearchX size={28} className="text-ink-300" />
-            <p className="text-sm text-ink-500">Tidak ada program yang cocok dengan pencarianmu.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {produk.map((p) => <ProdukCard key={p.id} {...p} />)}
-          </div>
-        )}
-      </section>
-
-      <Footer />
-    </div>
+      <p className="mb-5 mt-8 text-[15px] text-ink-500">{kelas.length} kelas ditemukan{(q || sp.kategori || sp.level) && <> <Link href="/program" className="ml-2 font-bold text-brand-600 hover:underline">Lihat semua</Link></>}</p>
+      {kelas.length ? (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{kelas.map((k) => <ProdukCard key={k.id} {...k} />)}</div>
+      ) : (
+        <div className="card p-10 text-center"><p className="font-bold">Belum ada kelas yang cocok</p><p className="mt-1 text-ink-500">Coba kata lain atau pilih semua kategori.</p></div>
+      )}
+    </Halaman>
   );
 }

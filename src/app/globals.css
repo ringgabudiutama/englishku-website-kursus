@@ -5,89 +5,38 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
   }
   body {
     @apply bg-white text-ink-900 font-body antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-display;
+    @apply font-display tracking-[-0.02em];
   }
   :focus-visible {
-    outline: 2px solid #D4152C;
+    outline: 2px solid #2A47AB;
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  .btn-sun {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:bg-sun-500;
-  }
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-100 bg-white px-5 py-2.5 text-sm font-semibold text-ink-700 transition hover:border-brand-500 hover:text-brand-600;
-  }
-  .card {
-    @apply rounded-xl2 border border-ink-100 bg-white shadow-card transition hover:shadow-card-hover;
-  }
-  .input-field {
-    @apply w-full rounded-lg border border-ink-100 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
-  }
-  .label-field {
-    @apply mb-1.5 block text-sm font-medium text-ink-700;
-  }
-  .badge {
-    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium;
-  }
-
-  /* ---- moving background: infinite ticker ---- */
-  .marquee-track {
-    @apply flex w-max shrink-0 items-center gap-8;
-  }
-  .marquee-row {
-    @apply flex w-full overflow-hidden;
-    mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
-  }
-
-  /* ---- moving background: ambient blobs ---- */
-  .bg-blob {
-    @apply pointer-events-none absolute rounded-full opacity-60 blur-3xl;
-  }
-
-  /* ---- moving background: soft diagonal drift on dark sections ---- */
-  .bg-drift {
-    background-image: repeating-linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.045) 0px,
-      rgba(255, 255, 255, 0.045) 2px,
-      transparent 2px,
-      transparent 34px
-    );
-    background-size: 200px 200px;
-  }
-
-  /* ---- mobile card rows: same-size cards as desktop, swipe instead of stacking ---- */
-  .scroll-row {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .scroll-row::-webkit-scrollbar {
-    display: none;
-  }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-brand-600 to-sun-400 px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-sun { @apply btn-primary; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-[10px] border border-[#cfd6ea] bg-white px-5 py-3 text-sm font-semibold text-ink-700 transition hover:border-forest-600 hover:text-forest-700; }
+  .btn-garis { @apply inline-flex items-center justify-center gap-2 rounded-[10px] border-2 border-white/45 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10; }
+  .btn-putih { @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-white px-6 py-3.5 text-sm font-bold text-brand-600 transition hover:bg-brand-50; }
+  .card { @apply rounded-2xl border border-[#dde3f3] bg-white shadow-card; }
+  .input-field { @apply w-full rounded-[10px] border border-[#cfd6ea] bg-white px-3.5 py-3 text-[15px] text-ink-900 placeholder:text-ink-300 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-100; }
+  .label-field { @apply mb-1.5 block text-sm font-semibold text-ink-700; }
+  .badge { @apply inline-flex items-center rounded-md px-2.5 py-1 text-xs font-semibold; }
+  .wadah { @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8; }
+  .judul { @apply text-[1.9rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink-900 sm:text-[2.6rem]; text-wrap: balance; }
+  .pilih { @apply flex cursor-pointer items-center gap-3 rounded-[10px] border border-[#cfd6ea] bg-white px-4 py-3 text-sm font-semibold text-ink-700 transition hover:border-forest-600 has-[:checked]:border-forest-600 has-[:checked]:bg-forest-50 has-[:checked]:text-forest-800; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-left,
-  .animate-marquee-right,
-  .animate-blob,
-  .animate-blob-slow,
-  .animate-drift-bg,
-  .animate-pulse-soft {
-    animation: none !important;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}
+/* Panel foto dengan sisi melengkung */
+.lengkung::before { content: ""; position: absolute; z-index: -1; left: -74px; top: -260px; bottom: -260px; width: 190px; border-radius: 50%; background: #10225f; }
+@media (max-width: 1023px) { .lengkung::before { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media print { .jangan-cetak { display: none !important; } body { background: #fff !important; } }

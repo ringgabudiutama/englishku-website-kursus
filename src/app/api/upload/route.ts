@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { put } from "@vercel/blob";
+import { PESAN_COBA } from "@/lib/const";
 import { getSession } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
@@ -7,6 +8,7 @@ export async function POST(req: NextRequest) {
   if (!session) {
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu" }, { status: 401 });
   }
+  if (session.coba) return NextResponse.json({ error: PESAN_COBA }, { status: 403 });
 
   const form = await req.formData();
   const file = form.get("file") as File | null;
@@ -20,7 +22,7 @@ export async function POST(req: NextRequest) {
   }
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return NextResponse.json(
-      { error: "BLOB_READ_WRITE_TOKEN belum diatur. Hubungkan Vercel Blob store ke project ini." },
+      { error: "Tempat penyimpanan foto belum disambungkan di pengaturan server." },
       { status: 500 }
     );
   }

@@ -1,20 +1,6 @@
 # EnglishKu
 
-Website kursus Bahasa Inggris — landing page publik + panel admin untuk kelola produk kursus (Speaking, Listening, Vocabulary, dst), harga, pamflet, dan status Draft/Publish. Dibangun dengan Next.js 15 (App Router), Prisma, PostgreSQL, dan Vercel Blob.
-
-## Fitur
-
-**Publik**
-- Landing page hijau-putih profesional dengan statistik, kategori program, program populer
-- Halaman semua program kursus + filter (kategori, level, pencarian)
-- Detail program lengkap: deskripsi, fitur, harga (dengan diskon jika ada), pamflet
-- Tombol "Daftar via WhatsApp" — otomatis terisi pesan template, nomor WA diambil dari Pengaturan
-
-**Admin** (login di `/admin/login`, akun dibuat lewat seed — tidak ada pendaftaran publik)
-- Dashboard: statistik produk, grafik tren 6 bulan terakhir, gauge persentase publish
-- Tambah Produk: form lengkap + upload pamflet, simpan sebagai **Draft** atau langsung **Publikasikan**
-- Kelola Produk: tabel cari/filter status, toggle cepat Draft↔Publish, edit, hapus
-- Pengaturan: ubah nomor WhatsApp, nama brand, tagline, statistik landing page, info kontak — tanpa perlu deploy ulang
+Website kursus Bahasa Inggris — halaman publik untuk memilih kelas dan mendaftar, serta panel admin untuk mengelola kelas dan pendaftar. Dibangun dengan Next.js 15 (App Router), Prisma, PostgreSQL, dan Vercel Blob.
 
 ## Teknologi
 
@@ -43,7 +29,9 @@ npm run seed
 npm run dev
 ```
 
-Akun admin awal dibuat oleh `prisma/seed.ts`. Ganti email dan sandinya di file itu sebelum menjalankan seed di database online.
+Akun admin awal dibuat dari `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env`.
+
+Setiap build juga menjalankan `scripts/siapkan-tabel.mjs`. Skrip ini hanya menambah tabel pendaftaran kalau belum ada, tanpa mengubah data lain.
 
 ## Deploy ke Vercel
 

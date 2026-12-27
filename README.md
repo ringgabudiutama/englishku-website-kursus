@@ -2,7 +2,7 @@
 
 ![EnglishKu](docs/gambar/sampul.jpg)
 
-Website kursus bahasa Inggris. Pengunjung mencari kelas dan mendaftar lewat WhatsApp, sedangkan pemilik mengatur kelas, harga, dan pamflet sendiri tanpa menyentuh kode.
+Website kursus bahasa Inggris. Pengunjung mengecek level, memilih kelas dan jadwal, lalu mendaftar sampai dapat bukti. Pengelola menerima pendaftar dan mengatur kelas sendiri.
 
 **[Buka websitenya](https://englishcourse-two.vercel.app)**
 
@@ -16,13 +16,16 @@ Website kursus bahasa Inggris. Pengunjung mencari kelas dan mendaftar lewat What
 
 **Pengunjung**
 - Mencari kelas menurut kategori, tingkat, atau kata kunci.
-- Melihat isi kelas, harga, dan pamfletnya.
-- Mendaftar lewat WhatsApp dengan pesan yang sudah terisi.
+- Mengecek level lewat sembilan soal, lalu melihat kelas yang cocok.
+- Mendaftar dengan memilih jadwal dan cara belajar, lalu mendapat bukti pendaftaran.
+- Mengecek status pendaftaran dengan kode dan nomor HP.
 
 **Admin**
-- Menambah kelas, menyimpannya sebagai draf, atau langsung menerbitkannya.
-- Mengubah nomor WhatsApp, nama, dan isi halaman depan dari menu Pengaturan.
-- Melihat ringkasan dan grafik enam bulan terakhir.
+- Menerima atau membatalkan pendaftar. Bukti milik siswa ikut berubah.
+- Menambah, mengubah, dan menerbitkan kelas.
+- Melihat ringkasan pendaftar enam bulan terakhir.
+
+**Mau lihat halaman adminnya?** Tekan **Coba sebagai admin** di bagian bawah website. Isinya data contoh, tanpa akun, dan tidak mengubah data asli.
 
 ## Menjalankan di laptop
 
@@ -30,7 +33,7 @@ Butuh Node.js dan PostgreSQL.
 
 ```bash
 npm install
-cp .env.example .env   # lalu isi DATABASE_URL dan AUTH_SECRET
+cp .env.example .env   # lalu isi semua nilainya
 npx prisma db push
 npm run seed
 npm run dev

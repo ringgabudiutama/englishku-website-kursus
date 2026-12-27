@@ -3,13 +3,16 @@ import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 
 const SESSION_COOKIE = "englishku_session";
+// Tidak ada kunci bawaan yang tertulis di kode. Cadangannya memakai alamat database, yang juga rahasia.
 const secretKey = () =>
-  new TextEncoder().encode(process.env.AUTH_SECRET ?? "dev-only-fallback-secret-change-me");
+  new TextEncoder().encode(process.env.AUTH_SECRET || `englishku:${process.env.DATABASE_URL ?? ""}`);
 
 export type SessionPayload = {
   userId: string;
   name: string;
   email: string;
+  /** Mode coba: boleh melihat, tidak boleh menyimpan. */
+  coba?: boolean;
 };
 
 export async function hashPassword(password: string) {
@@ -24,7 +27,7 @@ export async function createSessionCookie(payload: SessionPayload) {
   const token = await new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("30d")
+    .setExpirationTime(payload.coba ? "2h" : "30d")
     .sign(secretKey());
 
   const store = await cookies();
@@ -33,7 +36,7 @@ export async function createSessionCookie(payload: SessionPayload) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 30,
+    maxAge: payload.coba ? 60 * 60 * 2 : 60 * 60 * 24 * 30,
   });
 }
 

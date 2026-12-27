@@ -77,3 +77,21 @@ model SiteConfig {
   tahunPengalaman String  @default("8+")
   updatedAt      DateTime @updatedAt
 }
+
+/// Pendaftaran kelas dari website. Nama dan harga kelas disalin supaya catatannya tetap benar walau kelasnya diubah.
+model Pendaftaran {
+  id        String   @id @default(cuid())
+  kode      String   @unique
+  produkId  String?
+  namaKelas String
+  harga     Int
+  metode    String
+  jadwal    String
+  nama      String
+  hp        String
+  tujuan    String?
+  status    String   @default("BARU")
+  createdAt DateTime @default(now())
+
+  @@index([status])
+}

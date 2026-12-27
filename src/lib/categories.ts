@@ -19,6 +19,6 @@ export const LEVEL_LABEL: Record<string, string> = {
 };
 
 export const STATUS_LABEL: Record<string, string> = {
-  DRAFT: "Draft",
-  PUBLISH: "Publish",
+  DRAFT: "Disembunyikan",
+  PUBLISH: "Terbit",
 };

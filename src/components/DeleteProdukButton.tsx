@@ -15,10 +15,11 @@ export default function DeleteProdukButton({ id }: { id: string }) {
     const res = await fetch(`/api/produk/${id}`, { method: "DELETE" });
     setLoading(false);
     if (!res.ok) {
-      toast.error("Gagal menghapus produk");
+      toast.error((await res.json().catch(() => ({}))).error ?? "Gagal menghapus kelas");
+      setConfirming(false);
       return;
     }
-    toast.success("Produk dihapus");
+    toast.success("Kelas dihapus");
     router.refresh();
   }
 

@@ -18,10 +18,10 @@ export default function ToggleStatusButton({ id, status }: { id: string; status:
     });
     setLoading(false);
     if (!res.ok) {
-      toast.error("Gagal mengubah status");
+      toast.error((await res.json().catch(() => ({}))).error ?? "Gagal mengubah status");
       return;
     }
-    toast.success(isPublish ? "Diubah ke Draft" : "Dipublikasikan");
+    toast.success(isPublish ? "Kelas disembunyikan" : "Kelas diterbitkan");
     router.refresh();
   }
 
@@ -31,7 +31,7 @@ export default function ToggleStatusButton({ id, status }: { id: string; status:
       disabled={loading}
       className={`badge ${isPublish ? "bg-brand-50 text-brand-700 hover:bg-brand-100" : "bg-sun-400/15 text-sun-500 hover:bg-sun-400/25"}`}
     >
-      {loading ? "..." : isPublish ? "Publish" : "Draft"}
+      {loading ? "..." : isPublish ? "Terbit" : "Disembunyikan"}
     </button>
   );
 }

@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
+import TombolCoba from "@/components/TombolCoba";
 import Logo from "@/components/Logo";
 
 export default function LoginForm({ logoUrl, brandName }: { logoUrl?: string | null; brandName?: string | null }) {
@@ -35,17 +36,18 @@ function LoginFormInner({ logoUrl, brandName }: { logoUrl?: string | null; brand
       return;
     }
     toast.success("Selamat datang kembali!");
-    router.push(params.get("redirect") || "/admin/dashboard");
+    const tujuan = params.get("redirect") ?? "";
+    router.push(/^\/admin\/[\w/-]*$/.test(tujuan) ? tujuan : "/admin/dashboard");
     router.refresh();
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-brand-50/60 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-forest-950 to-forest-600 px-4">
       <div className="w-full max-w-sm rounded-xl2 border border-brand-100 bg-white p-8 shadow-card-hover">
         <div className="flex justify-center">
           <Logo url={logoUrl} name={brandName} />
         </div>
-        <h1 className="mt-6 text-center font-display text-xl font-bold text-forest-950">Login Admin</h1>
+        <h1 className="mt-6 text-center font-display text-xl font-bold text-forest-950">Masuk admin</h1>
         <p className="mt-1 text-center text-sm text-ink-500">Khusus untuk pengelola EnglishKu</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -61,6 +63,10 @@ function LoginFormInner({ logoUrl, brandName }: { logoUrl?: string | null; brand
             {loading ? "Memproses..." : "Masuk"}
           </button>
         </form>
+        <div className="mt-6 border-t border-[#e8ecf7] pt-5 text-center">
+          <p className="mb-3 text-sm text-ink-500">Cuma mau lihat-lihat? Tidak perlu akun.</p>
+          <TombolCoba className="btn-outline w-full" />
+        </div>
       </div>
     </div>
   );

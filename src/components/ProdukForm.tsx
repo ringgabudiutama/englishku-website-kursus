@@ -63,11 +63,11 @@ export default function ProdukForm({
 
   async function submitWithStatus(status: "DRAFT" | "PUBLISH") {
     if (!data.kategori) {
-      toast.error("Pilih kategori produk");
+      toast.error("Pilih kategorinya");
       return;
     }
     if (!data.harga) {
-      toast.error("Isi harga produk");
+      toast.error("Isi harganya");
       return;
     }
     setSubmitting(true);
@@ -95,11 +95,11 @@ export default function ProdukForm({
     setSubmitting(false);
 
     if (!res.ok) {
-      toast.error(result.error ?? "Gagal menyimpan produk");
+      toast.error(result.error ?? "Gagal menyimpan kelas");
       return;
     }
 
-    toast.success(status === "PUBLISH" ? "Produk dipublikasikan" : "Draft disimpan");
+    toast.success(status === "PUBLISH" ? "Kelas diterbitkan" : "Tersimpan, belum diterbitkan");
     const targetId = mode === "create" ? result.id : produkId;
     router.push(`/admin/produk/${targetId}`);
     router.refresh();
@@ -108,7 +108,7 @@ export default function ProdukForm({
   return (
     <div className="space-y-6">
       <div className="card p-6">
-        <h2 className="font-display text-base font-bold text-forest-950">Informasi Produk</h2>
+        <h2 className="font-display text-base font-bold text-forest-950">Isi kelas</h2>
         <div className="mt-4 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Kategori" required>
@@ -124,7 +124,7 @@ export default function ProdukForm({
             </Field>
           </div>
 
-          <Field label="Nama Produk / Kelas" required>
+          <Field label="Nama kelas" required>
             <input required value={data.nama} onChange={(e) => set("nama", e.target.value)} className="input-field" placeholder="Contoh: Speaking Confidence Class" />
           </Field>
 
@@ -150,11 +150,11 @@ export default function ProdukForm({
             <p className="mt-1 text-xs text-ink-500">Tulis satu poin per baris, akan tampil sebagai daftar centang.</p>
           </Field>
 
-          <Field label="Pamflet / Foto Produk">
+          <Field label="Pamflet atau foto">
             <label className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-ink-100 px-4 py-8 text-center hover:border-brand-300">
               {uploading ? <Loader2 size={22} className="animate-spin text-brand-500" /> : <ImagePlus size={22} className="text-ink-300" />}
               <span className="text-xs text-ink-500">
-                {data.pamfletUrl ? "Foto terunggah — klik untuk ganti" : "Klik untuk unggah pamflet (maks 8MB)"}
+                {data.pamfletUrl ? "Foto terunggah, klik untuk ganti" : "Klik untuk unggah pamflet (maks 8MB)"}
               </span>
               <input type="file" accept="image/*" className="hidden" onChange={handleFile} disabled={uploading} />
             </label>
@@ -166,7 +166,7 @@ export default function ProdukForm({
 
           <label className="flex items-center gap-2.5 text-sm text-ink-700">
             <input type="checkbox" checked={data.populer} onChange={(e) => set("populer", e.target.checked)} className="h-4 w-4 rounded border-ink-300 text-brand-600 focus:ring-brand-500" />
-            Tandai sebagai program populer (tampil di landing page)
+            Tandai sebagai program populer (tampil paling atas)
           </label>
         </div>
       </div>
@@ -174,10 +174,10 @@ export default function ProdukForm({
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <button type="button" onClick={() => router.back()} className="btn-outline">Batal</button>
         <button type="button" onClick={() => submitWithStatus("DRAFT")} disabled={submitting || uploading} className="btn-outline">
-          {submitting ? "Menyimpan..." : "Simpan sebagai Draft"}
+          {submitting ? "Menyimpan..." : "Simpan dulu"}
         </button>
         <button type="button" onClick={() => submitWithStatus("PUBLISH")} disabled={submitting || uploading} className="btn-primary">
-          {submitting ? "Menyimpan..." : "Publikasikan"}
+          {submitting ? "Menyimpan..." : "Terbitkan"}
         </button>
       </div>
     </div>

@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, PlusCircle, ListChecks, Settings, UserCircle } from "lucide-react";
+import { Users, LayoutDashboard, PlusCircle, ListChecks, Settings, UserCircle } from "lucide-react";
 import Logo from "@/components/Logo";
 
 const links = [
-  { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/produk/tambah", label: "Tambah Produk", icon: PlusCircle },
-  { href: "/admin/produk", label: "Kelola Produk", icon: ListChecks },
+  { href: "/admin/dashboard", label: "Ringkasan", icon: LayoutDashboard },
+  { href: "/admin/pendaftar", label: "Pendaftar", icon: Users },
+  { href: "/admin/produk/tambah", label: "Tambah kelas", icon: PlusCircle },
+  { href: "/admin/produk", label: "Kelola kelas", icon: ListChecks },
   { href: "/admin/pengaturan", label: "Pengaturan", icon: Settings },
-  { href: "/admin/akun", label: "Akun Saya", icon: UserCircle },
+  { href: "/admin/akun", label: "Akun saya", icon: UserCircle },
 ];
 
 export default function Sidebar({ logoUrl, brandName }: { logoUrl?: string | null; brandName?: string | null }) {
@@ -36,7 +37,7 @@ export default function Sidebar({ logoUrl, brandName }: { logoUrl?: string | nul
               key={link.href}
               href={link.href}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                isActive ? "bg-brand-50 text-brand-700" : "text-ink-700 hover:bg-ink-100"
+                isActive ? "bg-forest-900 text-white" : "text-ink-700 hover:bg-ink-100"
               }`}
             >
               <Icon size={17} />

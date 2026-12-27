@@ -28,7 +28,7 @@ export default async function ProdukDetailPage({
       <div>
         <BackLink />
         <div className="mb-6">
-          <h1 className="font-display text-2xl font-bold text-forest-950">Edit Produk</h1>
+          <h1 className="font-display text-2xl font-bold text-forest-950">Ubah kelas</h1>
           <p className="mt-1 text-sm text-ink-500">{produk.nama}</p>
         </div>
         <div className="max-w-3xl">
@@ -132,7 +132,7 @@ export default async function ProdukDetailPage({
 function BackLink() {
   return (
     <Link href="/admin/produk" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-brand-600">
-      <ArrowLeft size={15} /> Kembali ke Kelola Produk
+      <ArrowLeft size={15} /> Kembali ke Kelola kelas
     </Link>
   );
 }

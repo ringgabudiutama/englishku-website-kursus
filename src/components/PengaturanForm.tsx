@@ -7,46 +7,22 @@ import { ImagePlus, Loader2 } from "lucide-react";
 
 export type PengaturanData = {
   namaBrand: string;
-  tagline: string;
   whatsappAdmin: string;
   email: string;
   alamat: string;
   jamOperasional: string;
   instagram: string;
-  heroFotoUrl: string;
   logoUrl: string;
-  totalSiswa: string;
-  totalMentor: string;
-  tahunPengalaman: string;
 };
 
 export default function PengaturanForm({ initialData }: { initialData: PengaturanData }) {
   const router = useRouter();
   const [data, setData] = useState<PengaturanData>(initialData);
   const [submitting, setSubmitting] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
 
   function set<K extends keyof PengaturanData>(key: K, value: PengaturanData[K]) {
     setData((d) => ({ ...d, [key]: value }));
-  }
-
-  async function handleFotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    const form = new FormData();
-    form.append("file", file);
-    form.append("folder", "hero");
-    const res = await fetch("/api/upload", { method: "POST", body: form });
-    const result = await res.json();
-    setUploading(false);
-    if (!res.ok) {
-      toast.error(result.error ?? "Gagal mengunggah foto");
-      return;
-    }
-    set("heroFotoUrl", result.url);
-    toast.success("Foto hero berhasil diunggah");
   }
 
   async function handleLogoUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -88,7 +64,7 @@ export default function PengaturanForm({ initialData }: { initialData: Pengatura
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="card p-6">
-        <h2 className="font-display text-base font-bold text-forest-950">Kontak WhatsApp</h2>
+        <h2 className="font-display text-base font-bold text-forest-950">Nomor WhatsApp</h2>
         <p className="mt-1 text-xs text-ink-500">Nomor ini dipakai untuk semua tombol &ldquo;Daftar / Konsultasi via WhatsApp&rdquo; di website.</p>
         <div className="mt-4">
           <label className="label-field">Nomor WhatsApp Admin</label>
@@ -97,15 +73,11 @@ export default function PengaturanForm({ initialData }: { initialData: Pengatura
       </div>
 
       <div className="card p-6">
-        <h2 className="font-display text-base font-bold text-forest-950">Identitas Brand</h2>
+        <h2 className="font-display text-base font-bold text-forest-950">Nama dan logo</h2>
         <div className="mt-4 space-y-4">
           <div>
-            <label className="label-field">Nama Brand</label>
+            <label className="label-field">Nama tempat kursus</label>
             <input required value={data.namaBrand} onChange={(e) => set("namaBrand", e.target.value)} className="input-field" />
-          </div>
-          <div>
-            <label className="label-field">Tagline</label>
-            <input required value={data.tagline} onChange={(e) => set("tagline", e.target.value)} className="input-field" />
           </div>
         </div>
 
@@ -135,46 +107,6 @@ export default function PengaturanForm({ initialData }: { initialData: Pengatura
       </div>
 
       <div className="card p-6">
-        <h2 className="font-display text-base font-bold text-forest-950">Statistik di Landing Page</h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label className="label-field">Total Siswa</label>
-            <input required value={data.totalSiswa} onChange={(e) => set("totalSiswa", e.target.value)} className="input-field" placeholder="500+" />
-          </div>
-          <div>
-            <label className="label-field">Total Mentor</label>
-            <input required value={data.totalMentor} onChange={(e) => set("totalMentor", e.target.value)} className="input-field" placeholder="15+" />
-          </div>
-          <div>
-            <label className="label-field">Tahun Pengalaman</label>
-            <input required value={data.tahunPengalaman} onChange={(e) => set("tahunPengalaman", e.target.value)} className="input-field" placeholder="8+" />
-          </div>
-        </div>
-      </div>
-
-      <div className="card p-6">
-        <h2 className="font-display text-base font-bold text-forest-950">Foto Hero (Landing Page)</h2>
-        <p className="mt-1 text-xs text-ink-500">
-          Pakai foto PNG dengan background transparan (background sudah dihapus) supaya menyatu bagus dengan halaman.
-        </p>
-        <div className="mt-4">
-          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-ink-100 px-4 py-8 text-center hover:border-brand-300">
-            {uploading ? <Loader2 size={22} className="animate-spin text-brand-500" /> : <ImagePlus size={22} className="text-ink-300" />}
-            <span className="text-xs text-ink-500">
-              {data.heroFotoUrl ? "Foto terunggah — klik untuk ganti" : "Klik untuk unggah foto (PNG transparan, maks 8MB)"}
-            </span>
-            <input type="file" accept="image/png,image/webp" className="hidden" onChange={handleFotoUpload} disabled={uploading} />
-          </label>
-          {data.heroFotoUrl && (
-            <div className="mt-3 flex justify-center rounded-lg bg-brand-50/60 p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={data.heroFotoUrl} alt="Preview foto hero" className="max-h-64 object-contain" />
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="card p-6">
         <h2 className="font-display text-base font-bold text-forest-950">Info Kontak Tambahan</h2>
         <div className="mt-4 space-y-4">
           <div>
@@ -199,7 +131,7 @@ export default function PengaturanForm({ initialData }: { initialData: Pengatura
       </div>
 
       <div className="flex justify-end">
-        <button type="submit" disabled={submitting || uploading || uploadingLogo} className="btn-primary">
+        <button type="submit" disabled={submitting || uploadingLogo} className="btn-primary">
           {submitting ? "Menyimpan..." : "Simpan Pengaturan"}
         </button>
       </div>

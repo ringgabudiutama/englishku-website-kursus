@@ -1,28 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import { schemaProduk } from "@/lib/schema-produk";
 import { prisma } from "@/lib/prisma";
+import { PESAN_COBA } from "@/lib/const";
 import { getSession } from "@/lib/auth";
 
-const schema = z.object({
-  kategori: z.string().min(2),
-  nama: z.string().min(3),
-  deskripsi: z.string().min(10),
-  fitur: z.string().min(3),
-  level: z.enum(["PEMULA", "MENENGAH", "MAHIR", "SEMUA_LEVEL"]),
-  durasi: z.string().optional().or(z.literal("")),
-  harga: z.number().int().nonnegative(),
-  hargaCoret: z.number().int().nonnegative().optional().nullable(),
-  pamfletUrl: z.string().optional().or(z.literal("")),
-  populer: z.boolean().optional(),
-  status: z.enum(["DRAFT", "PUBLISH"]),
-});
 
 export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Tidak diizinkan" }, { status: 401 });
+  if (session.coba) return NextResponse.json({ error: PESAN_COBA }, { status: 403 });
 
   const body = await req.json().catch(() => null);
-  const parsed = schema.safeParse(body);
+  const parsed = schemaProduk.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data tidak valid" }, { status: 400 });
   }

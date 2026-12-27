@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { PESAN_COBA } from "@/lib/const";
 import { getSession, verifyPassword, hashPassword, createSessionCookie } from "@/lib/auth";
 
 const schema = z
@@ -11,8 +12,8 @@ const schema = z
     newPassword: z.string().optional().or(z.literal("")),
     confirmPassword: z.string().optional().or(z.literal("")),
   })
-  .refine((d) => !d.newPassword || d.newPassword.length >= 6, {
-    message: "Password baru minimal 6 karakter",
+  .refine((d) => !d.newPassword || d.newPassword.length >= 8, {
+    message: "Password baru minimal 8 karakter",
     path: ["newPassword"],
   })
   .refine((d) => !d.newPassword || d.newPassword === d.confirmPassword, {
@@ -23,6 +24,7 @@ const schema = z
 export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Tidak diizinkan" }, { status: 401 });
+  if (session.coba) return NextResponse.json({ error: PESAN_COBA }, { status: 403 });
 
   const body = await req.json().catch(() => null);
   const parsed = schema.safeParse(body);
