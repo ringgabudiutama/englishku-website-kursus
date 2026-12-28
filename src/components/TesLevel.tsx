@@ -33,12 +33,12 @@ export default function TesLevel({ kelas }: { kelas: Kelas[] }) {
   if (no < SOAL.length) {
     const s = SOAL[no];
     return (
-      <div className="card mx-auto max-w-2xl p-6 shadow-[0_22px_50px_#0b17401f] sm:p-10">
+      <div className="card mx-auto max-w-2xl p-6 sm:p-10">
         <div className="flex items-center justify-between text-sm font-semibold text-ink-500">
           <span aria-live="polite">Soal {no + 1} dari {SOAL.length}</span>
           {no > 0 && <button type="button" onClick={() => setJawab(jawab.slice(0, -1))} className="flex items-center gap-1.5 hover:text-brand-600"><ArrowLeft size={16} /> Soal sebelumnya</button>}
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-forest-50"><div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-sun-400 transition-all" style={{ width: `${((no + 1) / SOAL.length) * 100}%` }} /></div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-forest-50"><div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${((no + 1) / SOAL.length) * 100}%` }} /></div>
         <p lang="en" className="mb-6 mt-8 text-2xl font-bold leading-snug sm:text-[1.7rem]">{s.tanya}</p>
         <div className="grid gap-3">{s.pilihan.map((p, i) => <button key={`${no}-${p}`} type="button" lang="en" onClick={() => setJawab([...jawab, i])} className="pilih text-left !text-base">{p}</button>)}</div>
       </div>

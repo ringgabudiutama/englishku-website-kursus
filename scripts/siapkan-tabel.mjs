@@ -1,4 +1,5 @@
-// Dijalankan setiap build. Hanya menambah tabel baru kalau belum ada, tidak pernah mengubah atau menghapus data.
+// Dijalankan setiap build. Menambah tabel baru kalau belum ada, dan melepas logo lama dari pengaturan.
+// Data lain tidak pernah diubah atau dihapus.
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
@@ -20,6 +21,8 @@ const PERINTAH = [
   )`,
   `CREATE UNIQUE INDEX IF NOT EXISTS "Pendaftaran_kode_key" ON "Pendaftaran" ("kode")`,
   `CREATE INDEX IF NOT EXISTS "Pendaftaran_status_idx" ON "Pendaftaran" ("status")`,
+  // Logo lama terlalu kecil untuk menu. Logo yang diunggah lagi lewat Pengaturan tetap dipakai.
+  `UPDATE "SiteConfig" SET "logoUrl" = NULL WHERE "logoUrl" LIKE '%dB2VbZGJrSjwTBveqnDsAORRSUVczy.png'`,
 ];
 
 try {

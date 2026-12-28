@@ -38,7 +38,7 @@ export default async function BuktiPage({ params }: { params: Promise<{ kode: st
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <section className="card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 bg-forest-900 px-6 py-5 text-white sm:px-8"><h2 className="text-lg font-bold">Bukti pendaftaran EnglishKu</h2><span className={`badge ${STATUS_DAFTAR[d.status]?.[1]}`}>{STATUS_DAFTAR[d.status]?.[0]}</span></div>
-          <dl className="px-6 py-3 sm:px-8">{baris.map(([a, b]) => <div key={a} className="flex justify-between gap-6 border-b border-[#e8ecf7] py-3.5 last:border-0"><dt className="text-ink-500">{a}</dt><dd className="text-right font-semibold">{b}</dd></div>)}</dl>
+          <dl className="px-6 py-3 sm:px-8">{baris.map(([a, b]) => <div key={a} className="flex justify-between gap-6 border-b border-[#ece6e4] py-3.5 last:border-0"><dt className="text-ink-500">{a}</dt><dd className="text-right font-semibold">{b}</dd></div>)}</dl>
         </section>
         <aside className="jangan-cetak space-y-4">
           <div className="card space-y-2.5 p-5"><Cetak /><Link href="/cek" className="btn-outline w-full">Semua pendaftaranku</Link><Link href="/program" className="btn-outline w-full">Lihat kelas lain</Link></div>

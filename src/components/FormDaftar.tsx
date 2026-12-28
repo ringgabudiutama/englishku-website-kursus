@@ -29,13 +29,13 @@ export default function FormDaftar({ kelas }: { kelas: { id: string; nama: strin
         <fieldset>
           <legend className="mb-3 text-lg font-bold">Pilih jadwal</legend>
           <div className="grid gap-3 sm:grid-cols-2">
-            {JADWAL.map((j) => <label key={j} className="pilih"><input type="radio" name="jadwal" value={j} checked={isi.jadwal === j} onChange={ubah} className="h-4 w-4 accent-[#1d3a94]" /> {j}</label>)}
+            {JADWAL.map((j) => <label key={j} className="pilih"><input type="radio" name="jadwal" value={j} checked={isi.jadwal === j} onChange={ubah} className="h-4 w-4 accent-[#14193a]" /> {j}</label>)}
           </div>
         </fieldset>
         <fieldset>
           <legend className="mb-3 text-lg font-bold">Cara belajar</legend>
           <div className="grid gap-3 sm:grid-cols-2">
-            {Object.entries(METODE).map(([k, v]) => <label key={k} className="pilih"><input type="radio" name="metode" value={k} checked={isi.metode === k} onChange={ubah} className="h-4 w-4 accent-[#1d3a94]" /> {v}</label>)}
+            {Object.entries(METODE).map(([k, v]) => <label key={k} className="pilih"><input type="radio" name="metode" value={k} checked={isi.metode === k} onChange={ubah} className="h-4 w-4 accent-[#14193a]" /> {v}</label>)}
           </div>
         </fieldset>
         <fieldset className="grid gap-4 sm:grid-cols-2">
@@ -49,7 +49,7 @@ export default function FormDaftar({ kelas }: { kelas: { id: string; nama: strin
         <p className="text-sm text-ink-500">Kelas yang kamu pilih</p>
         <p className="mt-1 text-xl font-bold leading-snug">{kelas.nama}</p>
         <p className="mt-1 text-[15px] text-ink-500">{kelas.durasi}</p>
-        <p className="my-5 border-y border-[#e8ecf7] py-4 text-2xl font-extrabold tracking-[-0.03em]">{kelas.harga}</p>
+        <p className="my-5 border-y border-[#ece6e4] py-4 text-2xl font-extrabold tracking-[-0.03em]">{kelas.harga}</p>
         {pesan && <p role="alert" className="mb-4 rounded-[10px] bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-800">{pesan}</p>}
         <button disabled={jalan} className="btn-primary w-full !py-3.5">{jalan && <Loader2 size={17} className="animate-spin" />} Kirim pendaftaran</button>
         <p className="mt-3 text-sm leading-relaxed text-ink-500">Belum perlu bayar. Admin mengecek jadwalmu dulu.</p>

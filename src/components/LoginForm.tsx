@@ -42,8 +42,8 @@ function LoginFormInner({ logoUrl, brandName }: { logoUrl?: string | null; brand
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-forest-950 to-forest-600 px-4">
-      <div className="w-full max-w-sm rounded-xl2 border border-brand-100 bg-white p-8 shadow-card-hover">
+    <div className="flex min-h-screen items-center justify-center bg-brand-500 px-4">
+      <div className="w-full max-w-sm rounded-3xl bg-white p-8">
         <div className="flex justify-center">
           <Logo url={logoUrl} name={brandName} />
         </div>
@@ -63,7 +63,7 @@ function LoginFormInner({ logoUrl, brandName }: { logoUrl?: string | null; brand
             {loading ? "Memproses..." : "Masuk"}
           </button>
         </form>
-        <div className="mt-6 border-t border-[#e8ecf7] pt-5 text-center">
+        <div className="mt-6 border-t border-[#ece6e4] pt-5 text-center">
           <p className="mb-3 text-sm text-ink-500">Cuma mau lihat-lihat? Tidak perlu akun.</p>
           <TombolCoba className="btn-outline w-full" />
         </div>

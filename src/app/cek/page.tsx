@@ -20,7 +20,7 @@ export default async function CekPage() {
           <h2 className="text-lg font-bold">Pendaftaran dari perangkat ini</h2>
           {milik.length ? (
             <ul className="mt-3">{milik.map((d) => (
-              <li key={d.id} className="border-b border-[#e8ecf7] last:border-0">
+              <li key={d.id} className="border-b border-[#ece6e4] last:border-0">
                 <Link href={`/bukti/${d.kode}`} className="flex items-center gap-3 py-4 hover:text-brand-600"><span className="mr-auto"><b className="block">{d.namaKelas}</b><span className="text-sm text-ink-500">{d.jadwal}</span></span><span className={`badge shrink-0 ${STATUS_DAFTAR[d.status]?.[1]}`}>{STATUS_DAFTAR[d.status]?.[0]}</span><ChevronRight size={17} /></Link>
               </li>))}</ul>
           ) : (

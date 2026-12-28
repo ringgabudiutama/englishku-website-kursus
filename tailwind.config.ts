@@ -5,52 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        // biru tua untuk bagian gelap
-        forest: {
-          50: "#F1F4FC",
-          100: "#DDE3F3",
-          500: "#2A47AB",
-          600: "#1D3A94",
-          700: "#18317D",
-          800: "#13265A",
-          900: "#0F1F55",
-          950: "#0B1740",
-        },
-        // primary vivid red — main brand color (buttons, links, headline accent)
-        brand: {
-          50: "#FFF2F3",
-          100: "#FFE1E3",
-          200: "#FFC4C9",
-          300: "#FF98A1",
-          400: "#F9606D",
-          500: "#F03A46",
-          600: "#D91F2E",
-          700: "#B51625",
-          800: "#8E1220",
-          900: "#640C17",
-        },
-        // bright vermilion — secondary accent (CTA highlights, badges, price tags)
-        sun: {
-          50: "#FFF4F1",
-          100: "#FFE3DC",
-          200: "#FFC3B3",
-          300: "#FF9B85",
-          400: "#FF5A36",
-          500: "#E8441F",
-          600: "#C13617",
-        },
-        // neutral warm grays for body text / borders
-        ink: {
-          900: "#141B33",
-          700: "#333B57",
-          500: "#5A6280",
-          300: "#A9B0C6",
-          100: "#E8ECF7",
-        },
+        // biru malam untuk tulisan, tombol, dan bagian gelap
+        forest: { 50: "#F7F6FA", 100: "#E6E7F1", 500: "#4F5AA0", 600: "#3A4484", 700: "#2F3870", 800: "#252C5C", 900: "#1B2149", 950: "#14193A" },
+        // oranye kemerahan, warna utama
+        brand: { 50: "#FFF4F0", 100: "#FFE4DC", 200: "#FFCBBD", 300: "#FFA78F", 400: "#FF7F60", 500: "#FF5F3D", 600: "#D23814", 700: "#AC2B0E", 800: "#86220C", 900: "#5C1809" },
+        sun: { 50: "#FFF4F0", 100: "#FFE4DC", 200: "#FFCBBD", 300: "#FFA78F", 400: "#FF5F3D", 500: "#D23814", 600: "#AC2B0E" },
+        ink: { 900: "#14193A", 700: "#373C5A", 500: "#5B6079", 300: "#A5A8B8", 100: "#ECEAF0" },
       },
       fontFamily: {
-        display: ["var(--font-sora)", "sans-serif"],
-        body: ["var(--font-sora)", "sans-serif"],
+        display: ["var(--font-poppins)", "sans-serif"],
+        body: ["var(--font-poppins)", "sans-serif"],
       },
       boxShadow: {
         card: "0 1px 2px rgba(26,20,20,0.05), 0 8px 24px -8px rgba(26,20,20,0.12)",

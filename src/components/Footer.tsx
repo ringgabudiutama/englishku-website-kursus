@@ -16,7 +16,7 @@ export default async function Footer() {
   ].filter((k) => k.isi);
 
   return (
-    <footer className="jangan-cetak bg-forest-950 text-[15px] text-[#c0caeb]">
+    <footer className="jangan-cetak bg-forest-950 pb-20 lg:pb-0 text-[15px] text-[#c9cbdc]">
       <div className="wadah grid gap-9 pb-10 pt-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.5fr_1.2fr]">
         <div>
           <Logo onDark url={c.logoUrl} name={c.namaBrand} />
@@ -36,7 +36,7 @@ export default async function Footer() {
         <div>
           <p className="mb-3 font-bold text-white">Lihat sisi pengelola</p>
           <p className="mb-4 leading-relaxed">Buka halaman admin dengan data contoh, tanpa akun.</p>
-          <TombolCoba />
+          <TombolCoba className="btn-putih" />
         </div>
       </div>
       <div className="border-t border-white/15">
