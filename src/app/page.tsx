@@ -41,13 +41,13 @@ export default async function Beranda() {
   const [config, kelas] = await Promise.all([getSiteConfig(), semuaKelas()]);
   return (
     <>
-      <Navbar />
+      <Navbar gelap />
       <Sorotan slide={SLIDE}>
         <h1 className="max-w-[38rem] text-[2.35rem] leading-[1.1] tracking-[-0.035em] sm:text-5xl lg:text-[3.75rem]">Belajar bahasa Inggris jadi lebih percaya diri</h1>
         <p className="mb-5 mt-5 max-w-[33rem] font-medium leading-relaxed sm:text-lg">Kelas speaking, listening, vocabulary, sampai persiapan TOEFL dan IELTS. Bisa online atau tatap muka.</p>
         <form action="/program" className="cari mb-5 w-full max-w-[35rem] shadow-[0_14px_34px_-14px_#5c1809aa]">
-          <Search size={20} className="absolute left-5" />
-          <input name="q" aria-label="Cari kelas" placeholder="Cari kelas, misalnya TOEFL" />
+          <Search size={20} className="absolute left-5 text-ink-900" />
+          <input name="q" className="text-ink-900" aria-label="Cari kelas" placeholder="Cari kelas, misalnya TOEFL" />
           <button className="btn-primary">Cari</button>
         </form>
         <Link href="/tes-level" className="font-semibold underline decoration-2 underline-offset-[5px] hover:decoration-[3px]">Belum tahu levelmu? Coba tes 2 menit</Link>
@@ -106,9 +106,9 @@ export default async function Beranda() {
       </section>
 
       <section className="wadah py-16 lg:py-24">
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-brand-500 p-7 sm:p-14 lg:p-[72px]">
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-api p-7 text-white sm:p-14 lg:p-[72px]">
           <Image src="/foto/diskusi.jpg" alt="" fill sizes="(min-width: 1200px) 1160px, 100vw" className="-z-20 object-cover object-[60%_35%]" />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#ff5f3d_30%,#ff5f3de0_55%,#ff5f3d1f)]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#db3a18_30%,#db3a18e0_55%,#db3a181f)]" />
           <div className="max-w-[27rem]">
             <h2 className="judul">Masih bingung pilih kelas?</h2>
             <p className="mb-6 mt-3 font-medium leading-relaxed">Mulai dari tes level, atau tanya langsung ke admin.</p>

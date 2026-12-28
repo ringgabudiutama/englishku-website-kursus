@@ -6,6 +6,7 @@ export default {
     extend: {
       colors: {
         // biru malam untuk tulisan, tombol, dan bagian gelap
+        api: "#DB3A18",
         forest: { 50: "#F7F6FA", 100: "#E6E7F1", 500: "#4F5AA0", 600: "#3A4484", 700: "#2F3870", 800: "#252C5C", 900: "#1B2149", 950: "#14193A" },
         // oranye kemerahan, warna utama
         brand: { 50: "#FFF4F0", 100: "#FFE4DC", 200: "#FFCBBD", 300: "#FFA78F", 400: "#FF7F60", 500: "#FF5F3D", 600: "#D23814", 700: "#AC2B0E", 800: "#86220C", 900: "#5C1809" },

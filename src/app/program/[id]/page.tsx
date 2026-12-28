@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { jenisKelas, WARNA_KELAS } from "@/lib/ikon-kategori";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarChart3, CalendarDays, Check, MessageCircle, MonitorPlay } from "lucide-react";
@@ -27,6 +29,7 @@ export default async function DetailKelas({ params }: P) {
 
   const [config, semua] = await Promise.all([getSiteConfig(), semuaKelas()]);
   const lain = semua.filter((p) => p.id !== k.id && p.nama !== k.nama).sort((a, b) => Number(b.kategori === k.kategori) - Number(a.kategori === k.kategori)).slice(0, 3);
+  const jenis = jenisKelas(k.kategori);
   const info = [
     { ikon: CalendarDays, isi: k.durasi?.replace(" / ", ", ") },
     { ikon: BarChart3, isi: `Level ${LEVEL_LABEL[k.level].toLowerCase().replace("semua level", "bebas")}` },
@@ -36,7 +39,15 @@ export default async function DetailKelas({ params }: P) {
   return (
     <Halaman judul={k.nama} ket={k.kategori}>
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-        <div className="card p-6 sm:p-8">
+        <div className="card overflow-hidden">
+          <div className={`grid items-center gap-4 p-6 sm:grid-cols-2 sm:p-8 ${WARNA_KELAS[jenis.warna]}`}>
+            <Image src={`/kelas/${jenis.gambar}.webp`} alt="" width={760} height={530} priority sizes="(min-width: 640px) 380px, 90vw" className="w-full" />
+            <div>
+              <h2 className="text-lg font-bold">Contoh yang dipelajari</h2>
+              <dl className="mt-3 space-y-2">{jenis.contoh.map(([en, id]) => <div key={en} className="rounded-[14px] bg-white px-4 py-2.5"><dt lang="en" className="font-semibold">{en}</dt><dd className="text-sm text-ink-700">{id}</dd></div>)}</dl>
+            </div>
+          </div>
+          <div className="p-6 sm:p-8">
           <h2 className="text-xl font-bold">Tentang kelas ini</h2>
           <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-700">{k.deskripsi}</p>
           <h2 className="mt-8 text-xl font-bold">Yang kamu dapat</h2>
@@ -46,6 +57,7 @@ export default async function DetailKelas({ params }: P) {
           <h2 className="mt-8 text-xl font-bold">Jadwal yang bisa dipilih</h2>
           <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">{JADWAL.map((j) => <li key={j} className="rounded-[10px] bg-forest-50 px-4 py-3 text-sm font-semibold text-forest-800">{j}</li>)}</ul>
           {k.pamfletUrl && <Pamflet src={k.pamfletUrl} nama={k.nama} />}
+          </div>
         </div>
         <aside className="card h-fit p-6 lg:sticky lg:top-28">
           {k.hargaCoret && k.hargaCoret > k.harga && <s className="text-ink-500">{formatRupiah(k.hargaCoret)}</s>}

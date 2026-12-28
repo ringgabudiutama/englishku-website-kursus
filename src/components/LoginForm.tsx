@@ -42,7 +42,7 @@ function LoginFormInner({ logoUrl, brandName }: { logoUrl?: string | null; brand
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-brand-500 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-api px-4">
       <div className="w-full max-w-sm rounded-3xl bg-white p-8">
         <div className="flex justify-center">
           <Logo url={logoUrl} name={brandName} />

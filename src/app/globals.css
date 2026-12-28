@@ -28,9 +28,9 @@
 }
 
 /* Bagian pembuka: foto larut ke warna dasar di sisi tulisan */
-.hero { background: #ff5f3d; }
-.hero-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #ff5f3d 0%, rgb(255 95 61 / .97) 34%, rgb(255 95 61 / .5) 53%, rgb(255 95 61 / 0) 68%), linear-gradient(0deg, #ff5f3d 0%, rgb(255 95 61 / .94) 15%, rgb(255 95 61 / 0) 31%); }
-@media (max-width: 899px) { .hero-foto::after { background: linear-gradient(180deg, #ff5f3d 0%, rgb(255 95 61 / 0) 22%, rgb(255 95 61 / 0) 76%, #ff5f3d 98%); } }
+.hero { background: #db3a18; }
+.hero-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #db3a18 0%, rgb(219 58 24 / .97) 34%, rgb(219 58 24 / .5) 53%, rgb(219 58 24 / 0) 68%), linear-gradient(0deg, #db3a18 0%, rgb(219 58 24 / .94) 15%, rgb(219 58 24 / 0) 31%); }
+@media (max-width: 899px) { .hero-foto::after { background: linear-gradient(180deg, #db3a18 0%, rgb(219 58 24 / 0) 22%, rgb(219 58 24 / 0) 76%, #db3a18 98%); } }
 @keyframes isi { from { width: 0; } }
 .isi { animation: isi 7s linear; }
 

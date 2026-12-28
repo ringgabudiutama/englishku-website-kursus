@@ -10,8 +10,8 @@ const BENAR = 1;
 export default function SoalCoba() {
   const [pilih, setPilih] = useState<number | null>(null);
   return (
-    <div className="flex min-h-[430px] flex-col justify-center rounded-[32px] bg-brand-500 p-5 sm:p-10">
-      <p className="mb-4 font-semibold">Coba satu soal dulu</p>
+    <div className="flex min-h-[430px] flex-col justify-center rounded-[32px] bg-api p-5 sm:p-10">
+      <p className="mb-4 font-semibold text-white">Coba satu soal dulu</p>
       <div className="rounded-3xl bg-white p-6 sm:p-7">
         <p lang="en" className="mb-5 text-xl font-bold leading-snug sm:text-2xl">I&apos;m looking forward to ___ you.</p>
         <div className="grid gap-2.5">
